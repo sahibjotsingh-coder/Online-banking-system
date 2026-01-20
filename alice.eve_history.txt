@@ -1,0 +1,6 @@
+TXN8b5e09d8ff,credit,5000,Initial account funding
+TXN8b5e09d8ff,credit,500,Received from john.doe
+TXN8b5e09d8ff,credit,56,Received from john.doe
+TXN8b5e09d8ff,credit,2000,Received from john.doe
+TXN8b5e09d8ff,credit,25,Received from sahibjot.singh
+TXN8b5e09d8ff,credit,500,Received from sahibjot.singh

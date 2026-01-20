@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Wallet</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .demo-accounts {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .demo-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .demo-account {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            border-left: 4px solid var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-account:hover {
+            transform: translateX(5px);
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: rgba(76, 201, 240, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert-error {
+            background: rgba(247, 37, 133, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .status {
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        /* App Styles */
+        .app-container {
+            display: none;
+        }
+
+        .balance-display {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), #6a11cb);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, var(--success), #20c997);
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, var(--danger), #e83e8c);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .transaction-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .transaction-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-amount.credit {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .transaction-amount.debit {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        .quick-amounts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quick-amount {
+            padding: 10px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quick-amount:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .user-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .user-tag {
+            padding: 8px 12px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="container" id="loginContainer">
+        <div class="header">
+            <div class="logo">💰 Digital Wallet</div>
+            <div>Secure & Fast Payments</div>
+        </div>
+        
+        <div class="login-form">
+            <div class="alert" id="loginAlert"></div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" value="john.doe">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" value="password123">
+            </div>
+            
+            <button class="btn" id="loginBtn">Login to Wallet</button>
+            
+            <div class="demo-accounts">
+                <div class="demo-title">Demo Accounts (Click to use):</div>
+                <div class="demo-account" onclick="useAccount('john.doe', 'password123')">
+                    <strong>john.doe</strong> / password123
+                </div>
+                <div class="demo-account" onclick="useAccount('jane.smith', 'pass321')">
+                    <strong>jane.smith</strong> / pass321
+                </div>
+                <div class="demo-account" onclick="useAccount('alice.eve', 'secret1')">
+                    <strong>alice.eve</strong> / secret1
+                </div>
+            </div>
+            
+            <div class="status" id="status">Ready to login</div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="container app-container" id="appContainer">
+        <div class="header">
+            <div class="logo">💰 Digital Wallet</div>
+            <div class="balance-display" id="currentBalance">₹0.00</div>
+            <div class="user-info">
+                <div>Welcome, <span id="currentUser">User</span></div>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="dashboard">Dashboard</div>
+            <div class="tab" data-tab="send">Send Money</div>
+            <div class="tab" data-tab="add">Add Money</div>
+            <div class="tab" data-tab="history">History</div>
+        </div>
+        
+        <div class="tab-content">
+            <!-- Dashboard Tab -->
+            <div class="tab-pane active" id="dashboard">
+                <h3>Account Overview</h3>
+                <div class="alert" id="dashboardAlert"></div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Current Balance</div>
+                        <div class="stat-value" id="dashboardBalance">₹0.00</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">Total Credits</div>
+                        <div class="stat-value" id="totalCredits">₹0.00</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">Total Debits</div>
+                        <div class="stat-value" id="totalDebits">₹0.00</div>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 20px;">Recent Transactions</h4>
+                <div class="transaction-list" id="recentTransactions">
+                    <div style="text-align: center; padding: 40px; color: #6c757d;">
+                        No transactions yet
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Send Money Tab -->
+            <div class="tab-pane" id="send">
+                <h3>Send Money</h3>
+                <div class="alert" id="sendAlert"></div>
+                
+                <div class="form-group">
+                    <label for="recipient">To Username</label>
+                    <input type="text" id="recipient" placeholder="Enter recipient's username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sendAmount">Amount (₹)</label>
+                    <input type="number" id="sendAmount" placeholder="0.00" min="0.01" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="sendDescription">Description (Optional)</label>
+                    <input type="text" id="sendDescription" placeholder="Add a note">
+                </div>
+                
+                <div class="user-tags">
+                    <div class="user-tag" onclick="setRecipient('jane.smith')">jane.smith</div>
+                    <div class="user-tag" onclick="setRecipient('alice.eve')">alice.eve</div>
+                    <div class="user-tag" onclick="setRecipient('bob.builder')">bob.builder</div>
+                    <div class="user-tag" onclick="setRecipient('charlie.b')">charlie.b</div>
+                </div>
+                
+                <button class="btn" id="sendBtn">Send Money</button>
+            </div>
+            
+            <!-- Add Money Tab -->
+            <div class="tab-pane" id="add">
+                <h3>Add Money</h3>
+                <div class="alert" id="addAlert"></div>
+                
+                <div class="form-group">
+                    <label for="addAmount">Amount (₹)</label>
+                    <input type="number" id="addAmount" placeholder="0.00" min="0.01" step="0.01">
+                </div>
+                
+                <div class="form-group">
+                    <label for="addDescription">Description (Optional)</label>
+                    <input type="text" id="addDescription" placeholder="Add a note">
+                </div>
+                
+                <div class="quick-amounts">
+                    <button class="quick-amount" onclick="setAmount(100)">₹100</button>
+                    <button class="quick-amount" onclick="setAmount(500)">₹500</button>
+                    <button class="quick-amount" onclick="setAmount(1000)">₹1000</button>
+                    <button class="quick-amount" onclick="setAmount(5000)">₹5000</button>
+                </div>
+                
+                <button class="btn btn-success" id="addBtn" style="background: var(--success);">Add Money</button>
+            </div>
+            
+            <!-- History Tab -->
+            <div class="tab-pane" id="history">
+                <h3>Transaction History</h3>
+                <div class="alert" id="historyAlert"></div>
+                
+                <div class="transaction-list" id="fullTransactionHistory">
+                    <div style="text-align: center; padding: 40px; color: #6c757d;">
+                        No transaction history
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div>Processing...</div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentBalance = 0;
+        let transactions = [];
+
+        // DOM elements
+        const loginContainer = document.getElementById('loginContainer');
+        const appContainer = document.getElementById('appContainer');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const addBtn = document.getElementById('addBtn');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Test server connection
+            testConnection();
+            
+            // Event listeners
+            loginBtn.addEventListener('click', handleLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            sendBtn.addEventListener('click', handleSendMoney);
+            addBtn.addEventListener('click', handleAddMoney);
+            
+            // Tab switching
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                });
+            });
+            
+            // Enter key support
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleLogin();
+            });
+            document.getElementById('sendAmount').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleSendMoney();
+            });
+            document.getElementById('addAmount').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') handleAddMoney();
+            });
+        });
+
+        // Test server connection
+        async function testConnection() {
+            const statusEl = document.getElementById('status');
+            try {
+                const response = await fetch('/');
+                if (response.ok) {
+                    statusEl.textContent = 'Server connected! Ready to login.';
+                    statusEl.style.color = 'var(--success)';
+                }
+            } catch (error) {
+                statusEl.textContent = 'Cannot connect to server. Make sure Flask is running on port 5000.';
+                statusEl.style.color = 'var(--danger)';
+            }
+        }
+
+        // API call function
+        async function callAPI(command, args = []) {
+            showLoading(true);
+            try {
+                const response = await fetch('/api', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        command: command,
+                        args: args
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                showLoading(false);
+                return data;
+            } catch (error) {
+                showLoading(false);
+                console.error('API call failed:', error);
+                return { 
+                    status: 'error', 
+                    message: `Network error: ${error.message}. Make sure the server is running.` 
+                };
+            }
+        }
+
+        // Login handler
+        async function handleLogin() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            if (!username || !password) {
+                showAlert('loginAlert', 'Please enter both username and password', 'error');
+                return;
+            }
+            
+            const result = await callAPI('login', [username, password]);
+            
+            if (result.status === 'success') {
+                currentUser = username;
+                showAlert('loginAlert', 'Login successful!', 'success');
+                
+                // Switch to app view
+                loginContainer.style.display = 'none';
+                appContainer.style.display = 'block';
+                document.getElementById('currentUser').textContent = username;
+                
+                // Load user data
+                await loadUserData();
+            } else {
+                showAlert('loginAlert', result.message || 'Login failed', 'error');
+            }
+        }
+
+        // Logout handler
+        function handleLogout() {
+            currentUser = null;
+            currentBalance = 0;
+            transactions = [];
+            
+            // Reset UI
+            appContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            
+            showAlert('loginAlert', 'Logged out successfully', 'success');
+        }
+
+        // Load user data
+        async function loadUserData() {
+            if (!currentUser) return;
+            
+            // Load balance
+            const balanceResult = await callAPI('balance', [currentUser]);
+            if (balanceResult.status === 'success') {
+                currentBalance = balanceResult.balance;
+                updateBalanceUI();
+            }
+            
+            // Load transaction history
+            const historyResult = await callAPI('history', [currentUser]);
+            if (historyResult.status === 'success') {
+                transactions = historyResult.history || [];
+                updateTransactionsUI();
+            }
+        }
+
+        // Send money handler
+        async function handleSendMoney() {
+            const recipient = document.getElementById('recipient').value.trim();
+            const amount = parseFloat(document.getElementById('sendAmount').value);
+            const description = document.getElementById('sendDescription').value.trim() || `Transfer to ${recipient}`;
+            
+            if (!recipient) {
+                showAlert('sendAlert', 'Please enter recipient username', 'error');
+                return;
+            }
+            
+            if (!amount || amount <= 0) {
+                showAlert('sendAlert', 'Please enter a valid amount', 'error');
+                return;
+            }
+            
+            if (amount > currentBalance) {
+                showAlert('sendAlert', 'Insufficient balance', 'error');
+                return;
+            }
+            
+            const result = await callAPI('transfer', [currentUser, recipient, amount]);
+            
+            if (result.status === 'success') {
+                showAlert('sendAlert', 'Money sent successfully!', 'success');
+                
+                // Clear form
+                document.getElementById('recipient').value = '';
+                document.getElementById('sendAmount').value = '';
+                document.getElementById('sendDescription').value = '';
+                
+                // Reload data
+                await loadUserData();
+            } else {
+                showAlert('sendAlert', result.message || 'Transfer failed', 'error');
+            }
+        }
+
+        // Add money handler
+        async function handleAddMoney() {
+            const amount = parseFloat(document.getElementById('addAmount').value);
+            const description = document.getElementById('addDescription').value.trim() || 'Added money to wallet';
+            
+            if (!amount || amount <= 0) {
+                showAlert('addAlert', 'Please enter a valid amount', 'error');
+                return;
+            }
+            
+            const result = await callAPI('add', [currentUser, amount]);
+            
+            if (result.status === 'success') {
+                showAlert('addAlert', 'Money added successfully!', 'success');
+                
+                // Clear form
+                document.getElementById('addAmount').value = '';
+                document.getElementById('addDescription').value = '';
+                
+                // Reload data
+                await loadUserData();
+            } else {
+                showAlert('addAlert', result.message || 'Failed to add money', 'error');
+            }
+        }
+
+        // Update UI functions
+        function updateBalanceUI() {
+            const formattedBalance = `₹${currentBalance.toFixed(2)}`;
+            document.getElementById('currentBalance').textContent = formattedBalance;
+            document.getElementById('dashboardBalance').textContent = formattedBalance;
+            
+            // Calculate totals
+            let totalCredits = 0;
+            let totalDebits = 0;
+            
+            transactions.forEach(tx => {
+                if (tx.type === 'credit') totalCredits += tx.amount;
+                if (tx.type === 'debit') totalDebits += tx.amount;
+            });
+            
+            document.getElementById('totalCredits').textContent = `₹${totalCredits.toFixed(2)}`;
+            document.getElementById('totalDebits').textContent = `₹${totalDebits.toFixed(2)}`;
+        }
+
+        function updateTransactionsUI() {
+            const recentEl = document.getElementById('recentTransactions');
+            const historyEl = document.getElementById('fullTransactionHistory');
+            
+            const sortedTransactions = [...transactions].reverse();
+            const recentTransactions = sortedTransactions.slice(0, 5);
+            
+            // Update recent transactions
+            if (recentTransactions.length === 0) {
+                recentEl.innerHTML = '<div style="text-align: center; padding: 40px; color: #6c757d;">No transactions yet</div>';
+            } else {
+                recentEl.innerHTML = recentTransactions.map(createTransactionHTML).join('');
+            }
+            
+            // Update full history
+            if (sortedTransactions.length === 0) {
+                historyEl.innerHTML = '<div style="text-align: center; padding: 40px; color: #6c757d;">No transaction history</div>';
+            } else {
+                historyEl.innerHTML = sortedTransactions.map(createTransactionHTML).join('');
+            }
+        }
+
+        function createTransactionHTML(transaction) {
+            const isCredit = transaction.type === 'credit';
+            const sign = isCredit ? '+' : '-';
+            const amountClass = isCredit ? 'credit' : 'debit';
+            
+            return `
+                <div class="transaction-item">
+                    <div>
+                        <div style="font-weight: 500;">${transaction.description}</div>
+                        <div style="font-size: 12px; color: #6c757d;">${transaction.transaction_id}</div>
+                    </div>
+                    <div class="transaction-amount ${amountClass}">${sign}₹${transaction.amount.toFixed(2)}</div>
+                </div>
+            `;
+        }
+
+        // Utility functions
+        function switchTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            
+            // Clear alerts
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }
+
+        function showAlert(alertId, message, type) {
+            const alertEl = document.getElementById(alertId);
+            alertEl.textContent = message;
+            alertEl.className = `alert alert-${type}`;
+            alertEl.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertEl.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function useAccount(username, password) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            showAlert('loginAlert', `Loaded: ${username}`, 'success');
+        }
+
+        function setRecipient(username) {
+            document.getElementById('recipient').value = username;
+        }
+
+        function setAmount(amount) {
+            document.getElementById('addAmount').value = amount;
+        }
+    </script>
+</body>
+</html>

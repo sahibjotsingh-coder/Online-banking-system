@@ -1,0 +1,9 @@
+TXN8b5e09d8ff,credit,5000,Initial account funding
+TXN8b5e09d8ff,credit,500,Received from john.doe
+TXN8b5e09d8ff,credit,200,Received from john.doe
+TXN8b5e09d8ff,credit,300,Added money to wallet
+TXN8b5e09d8ff,debit,500,Sent to john.doe
+TXN8b5e09d8ff,credit,500,Received from john.doe
+TXN8b5e09d8ff,credit,500,Received from john.doe
+TXN8b5e09d8ff,credit,500,Received from john.doe
+TXN8b5e09d8ff,credit,2,Received from bob.builder

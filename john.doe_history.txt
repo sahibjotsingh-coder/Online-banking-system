@@ -1,0 +1,20 @@
+TXN8b5e09d8ff,credit,5000,Initial account funding
+TXN8b5e09d8ff,debit,500,Sent to jane.smith
+TXN8b5e09d8ff,debit,200,Sent to jane.smith
+TXN8b5e09d8ff,credit,500,Received from jane.smith
+TXN8b5e09d8ff,debit,500,Sent to jane.smith
+TXN8b5e09d8ff,credit,5000,Added money to wallet
+TXN8b5e09d8ff,debit,500,Sent to jane.smith
+TXN8b5e09d8ff,debit,500,Sent to jane.smith
+TXN8b5e09d8ff,credit,5000,Added money to wallet
+TXN8b5e09d8ff,debit,500,Sent to alice.eve
+TXN8b5e09d8ff,debit,500,Sent to bob.builder
+TXN8b5e09d8ff,debit,500,Sent to charlie.b
+TXN8b5e09d8ff,debit,22,Sent to charlie.b
+TXN8b5e09d8ff,debit,56,Sent to bob.builder
+TXN8b5e09d8ff,debit,56,Sent to alice.eve
+TXN8b5e09d8ff,credit,1,Added money to wallet
+TXN8b5e09d8ff,debit,2,Sent to charlie.b
+TXN8b5e09d8ff,debit,2000,Sent to alice.eve
+TXN8b5e09d8ff,credit,500,Added money to wallet
+TXN8b5e09d8ff,debit,5000,Sent to sahibjot.singh

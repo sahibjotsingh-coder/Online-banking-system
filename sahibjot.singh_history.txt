@@ -1,0 +1,7 @@
+TXN8b5e09d8ff,debit,500,Sent to charlie.b
+TXN8b5e09d8ff,credit,25,Added money to wallet
+TXN8b5e09d8ff,debit,25,Sent to alice.eve
+TXN8b5e09d8ff,credit,25,Added money to wallet
+TXN8b5e09d8ff,credit,4500,Received from rajveer.singh
+TXN8b5e09d8ff,credit,5000,Received from john.doe
+TXN8b5e09d8ff,debit,500,Sent to alice.eve
